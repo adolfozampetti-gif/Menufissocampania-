@@ -1,5 +1,5 @@
 // MENÙ PERIODICI — MenuFisso Campania
-// Aggiornato automaticamente da Google Fogli
+// File generato automaticamente da menufissocampania_menu
 
 window.MENU_LOCALI = [
   {
