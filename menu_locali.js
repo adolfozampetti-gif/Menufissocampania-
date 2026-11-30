@@ -7,7 +7,7 @@ window.MENU_LOCALI = [
     "data_iso": "2026-12-08",
     "data_etichetta": "2026-12-08",
     "prezzo": 35,
-    "locandina": "menu/379.jpg",
+    "locandina": "foto/379_08-12-2026.jpg",
     "note": ""
   }
 ];
