@@ -53,37 +53,6 @@
       font-weight: 600;
     }
 
-    /* Banner Allestimento Provvisorio */
-    .wip-banner {
-      background: #fdf6e7;
-      border-bottom: 1px solid #ebd5a7;
-      color: #5a3e10;
-      font-size: 0.88rem;
-      padding: 10px 16px;
-      text-align: center;
-    }
-
-    .wip-banner-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .wip-badge {
-      background: var(--gold);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
     header.navbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -715,13 +684,6 @@
 
   <div class="topbar">GUIDA AI MENÙ FISSI • CAMPANIA</div>
 
-  <div class="wip-banner" role="status">
-    <div class="wip-banner-inner">
-      <span class="wip-badge">Avviso</span>
-      <span><strong>Sito in allestimento provvisorio:</strong> stiamo lavorando per aggiornare menù, date e locandine.</span>
-    </div>
-  </div>
-
   <header class="navbar" id="top">
     <div class="nav-inner">
       <a href="#top" class="brand">
@@ -870,7 +832,7 @@
         Contatti: <a href="mailto:info@menufissocampania.it">info@menufissocampania.it</a> •
         WhatsApp: <a href="https://wa.me/393333234272" target="_blank" rel="noopener">333 3234272</a>
       </p>
-      <div class="version-tag">versione 1_3011_wip</div>
+      <div class="version-tag">versione 1_3011</div>
     </div>
   </footer>
 
@@ -1287,8 +1249,7 @@
         document.getElementById("segPrezzo").value ? `• Prezzo indicativo: ${document.getElementById("segPrezzo").value}` : "",
         document.getElementById("segContatto").value ? `• Info/Tel: ${document.getElementById("segContatto").value}` : "",
         document.getElementById("segNote").value ? `• Note: ${document.getElementById("segNote").value}` : ""
-      ].filter(Boolean).join("
-");
+      ].filter(Boolean).join("\n");
       window.open(`https://wa.me/393333234272?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       chiudiModal("modalSegnala");
     }
@@ -1304,8 +1265,7 @@
         `• Validità: ${document.getElementById("invData").value}`,
         document.getElementById("invTel").value ? `• Telefono prenotazioni: ${document.getElementById("invTel").value}` : "",
         "(Allego qui sotto la locandina JPG)"
-      ].filter(Boolean).join("
-");
+      ].filter(Boolean).join("\n");
       window.open(`https://wa.me/393333234272?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       chiudiModal("modalInviaMenu");
     }
