@@ -4,6 +4,20 @@
 
 window.ANAGRAFICA_LOCALI = [
   {
+    codice_locale: "379",
+    nome: "LA GROTTA Ristorante - Avella",
+    provincia: "Avellino",
+    comune: "Avella",
+    indirizzo: "Via dei Mulini, Avella (AV)",
+    telefono: "+39 327 040 7967",
+    tipologia: "Ristorante",
+    foto: "Foto_card/card379.jpg",
+    info: {
+      descrizione: "Ristorante dal 1985 ad Avella con menù fissi per festività ed eventi speciali.",
+      note: ""
+    }
+  },
+  {
     codice_locale: "NA-001",
     nome: "Strittfood Large Frattamaggiore",
     provincia: "Napoli",
