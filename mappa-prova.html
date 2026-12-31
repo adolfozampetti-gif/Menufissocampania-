@@ -12,18 +12,14 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;positi
 .clusterIcon{background:#f4c95d;border:2px solid #fff;border-radius:50%;color:#17352b;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0007}
 .pinIcon{border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0008}.userIcon{background:#ef4444;border:3px solid #fff;border-radius:50%;box-shadow:0 1px 7px #0009}
 .panel{position:absolute;background:rgba(255,255,255,.96);color:#17352b;border-radius:12px;box-shadow:0 4px 18px #0006;padding:7px 9px;z-index:1100}
-#legend{left:8px;bottom:34px;font-size:11.5px;line-height:1.25;max-width:138px}#legend b{display:block;margin-bottom:3px;font-size:11px}
-.leg{display:flex;align-items:center;gap:6px;margin:2px 0;cursor:pointer;white-space:nowrap}.dot{width:11px;height:11px;flex:0 0 auto;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0005}.off{opacity:.35}
 #tools{right:8px;top:8px;display:flex;flex-direction:column;gap:6px;background:none;box-shadow:none;padding:0;width:42px}
 button.act{border:0;border-radius:10px;width:42px;height:42px;padding:0;font-size:17px;font-weight:800;background:#f4c95d;color:#17352b;cursor:pointer;box-shadow:0 2px 8px #0005}
 #info{left:8px;right:8px;bottom:8px;display:none;max-height:46%;overflow:auto;z-index:1200}#info h2{margin:0 28px 3px 0;font-size:16px}#info p{margin:2px 0;font-size:13px}
 #info a{display:inline-block;margin:6px 10px 0 0;color:#075e43;font-weight:800}
 #info .close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;border-radius:50%;background:#e7efe9;font-size:16px;cursor:pointer}
 #status{position:absolute;left:8px;right:8px;bottom:6px;background:#000a;color:#fff;padding:5px 9px;border-radius:999px;font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1150;pointer-events:none}
-@media(min-width:701px){#legend{bottom:40px;font-size:12.5px;max-width:170px}}
 </style></head><body>
 <div id="layout"><div id="wrap"><canvas id="map"></canvas><div id="leaflet" aria-label="Mappa OpenStreetMap"></div>
-<div class="panel" id="legend"><b>Fascia menù</b></div>
 <div class="panel" id="tools"><button class="act" id="locate" title="La mia posizione" aria-label="La mia posizione">◎</button><button class="act" id="zin" aria-label="Zoom avanti">＋</button><button class="act" id="zout" aria-label="Zoom indietro">－</button><button class="act" id="reset" title="Tutta la Campania" aria-label="Tutta la Campania">⌂</button></div>
 <div class="panel" id="info"></div><div id="status">Tocca ◎ per la tua posizione</div></div>
 </div>
@@ -81,13 +77,9 @@ function draw(){if(!W||bg==='osm')return;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.c
  utente();
 }
 function mostra(l){const info=document.getElementById('info');
- info.innerHTML=`<button class="close" aria-label="Chiudi" onclick="document.getElementById('info').style.display='none';document.getElementById('legend').style.display='block'">×</button><h2>${l.nome}</h2><p><b>${l.tipologia}</b> · Fascia ${FASCE[l.fascia][0]}${l.business?' · Business lunch':''} · circa ${km(l).toFixed(1)} km da te</p><p>${l.indirizzo}</p><p>${l.telefono||''}</p>
+ info.innerHTML=`<button class="close" aria-label="Chiudi" onclick="document.getElementById('info').style.display='none'">×</button><h2>${l.nome}</h2><p><b>${l.tipologia}</b> · Fascia ${FASCE[l.fascia][0]}${l.business?' · Business lunch':''} · circa ${km(l).toFixed(1)} km da te</p><p>${l.indirizzo}</p><p>${l.telefono||''}</p>
  <a href="index.html#${l.id}">Apri la scheda</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.nome+' '+l.indirizzo)}">📍 Mappa</a>`;
- info.style.display='block';document.getElementById('status').style.display='none';document.getElementById('legend').style.display='none'}
-const legend=document.getElementById('legend');
-Object.entries(FASCE).forEach(([k,v])=>{let n=LOCALI.filter(l=>l.fascia===k).length;let d=document.createElement('div');d.className='leg';
- d.innerHTML=`<span class="dot" style="background:${v[1]}"></span>${v[0]} (${n})`;
- d.onclick=()=>{active.has(k)?active.delete(k):active.add(k);d.classList.toggle('off');draw();refreshTiles()};legend.appendChild(d)});
+ info.style.display='block';document.getElementById('status').style.display='none'}
 
 
 function fallbackChiaro(msg){
@@ -139,7 +131,7 @@ function setBg(k){
  bg='osm';
  document.getElementById('leaflet').style.display='block';
  document.getElementById('map').style.visibility='hidden';
- document.getElementById('info').style.display='none';document.getElementById('legend').style.display='block';
+ document.getElementById('info').style.display='none';
  if(ensureLeaflet()){leafletMap.setView([view.clat,view.clon],Math.max(7,Math.min(14,Math.round(8+Math.log2(view.scale/182)))));refreshTiles();requestAnimationFrame(()=>leafletMap.invalidateSize())}
  else fallbackChiaro('Mappa stradale bloccata: sfondo chiaro con puntini');
  resize();
@@ -157,7 +149,7 @@ cv.addEventListener('touchend',()=>pinch=null);
 function zoom(f,x=W/2,y=H/2){let before=unproj(x,y);view.scale=Math.min(6000,Math.max(120,view.scale*f));let after=unproj(x,y);view.clat+=before[0]-after[0];view.clon+=before[1]-after[1];draw()}
 function pick(e){let r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  for(const c of clusters){if(Math.hypot(c.x-x,c.y-y)<=c.r+4){
-   if(c.prov){const info=document.getElementById('info');info.innerHTML=`<h2>Provincia di ${PROV[c.prov][2]}</h2><p><b>${c.n} locali</b> con le fasce selezionate.</p><p>Tocca un puntino per la mini-scheda, oppure zooma per separarli.</p>`;info.style.display='block';document.getElementById('legend').style.display='none';return}
+   if(c.prov){const info=document.getElementById('info');info.innerHTML=`<h2>Provincia di ${PROV[c.prov][2]}</h2><p><b>${c.n} locali</b> con le fasce selezionate.</p><p>Tocca un puntino per la mini-scheda, oppure zooma per separarli.</p>`;info.style.display='block';return}
    const la=c.items.reduce((s,l)=>s+l.lat,0)/c.items.length,lo=c.items.reduce((s,l)=>s+l.lon,0)/c.items.length;
    view.clat=la;view.clon=lo;zoom(1.9);return}}
  let best=null,bd=28;visibili().forEach(l=>{let q=proj(l.lat,l.lon),d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=l}});
