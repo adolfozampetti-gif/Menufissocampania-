@@ -258,7 +258,7 @@ body{background:var(--crema)}
 <section class="blog"><article class="post"><div class="post-head"><span class="data">San Silvestro · 31 dicembre 2026</span></div>
 <div class="locandina"><span class="prezzo">Cenone di San Silvestro · 80 € a persona · acqua, bibite, vino della casa e spumante inclusi</span><a class="zoom-btn" style="display:block;text-align:center;text-decoration:none" href="https://www.facebook.com/lalocandadiaione/posts/pfbid02cH59J5HFLYxGm5VY944fY2xA5caPyMwquXTk8kx2E6bZopg8kaBfBCSLDc2EWnZEl" target="_blank" rel="noopener">🔍 Apri locandina</a></div></article>
 </section></article>
-<p class="nota-locandina">È pubblicata l’ultima locandina trovata in rete o proposta dal locale. Per ulteriori informazioni contattare il locale.</p>
+<p class="nota-locandina">È pubblicata l’ultima locandina trovata in rete o proposta dal locale. Dopo 30 giorni senza un nuovo menù fisso, la scheda va in archivio. Per ulteriori informazioni contattare il locale.</p>
 <p><a href="../index.html#cerca">← Cerca altri menù fissi in Campania</a></p></main>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Locandina ingrandita" onclick="if(event.target===this)closeLightbox()"><button class="lightbox-close" type="button" aria-label="Chiudi locandina ingrandita" onclick="closeLightbox()">×</button><img id="lightbox-img" src="" alt=""><div class="lightbox-hint">Tocca la × o fuori dalla locandina per chiudere</div></div>
 <div class="cookie" id="cookie-banner" role="dialog" aria-label="Informativa cookie"><h2>🍪 Cookie</h2><p>Usiamo cookie tecnici necessari. Solo se accetti, attiviamo Google Analytics per statistiche aggregate sulle visite; se rifiuti, non viene caricato. Nessuna profilazione pubblicitaria.</p><div class="cookie-azioni"><button class="rifiuta" type="button" onclick="scegliCookie('rifiutati')">Rifiuta</button><button class="accetta" type="button" onclick="scegliCookie('accettati')">Accetta</button></div></div>
@@ -267,11 +267,7 @@ function toggleCar(btn,id){var p=document.getElementById(id);var open=p.hidden;p
 function openLightbox(src,alt){var lb=document.getElementById('lightbox'),img=document.getElementById('lightbox-img');img.src=src;img.alt=alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
 function closeLightbox(){var lb=document.getElementById('lightbox'),img=document.getElementById('lightbox-img');lb.classList.remove('open');img.src='';document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
-(function(){var u="2026-12-31";var oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-var d=new Date(u+'T12:00:00');d.setDate(d.getDate()+30);
-var limite=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-if(oggi>limite){document.getElementById('archivio-banner').hidden=false;
-var m=document.createElement('meta');m.name='robots';m.content='noindex,follow';document.head.appendChild(m);}})();
+/* ARCHIVIO 30 GIORNI SOSPESO: banner e noindex disattivati */
 var analyticsCaricato=false;
 function caricaGoogleAnalytics(){if(analyticsCaricato||!/^(www\.)?menufissicampania\.it$/.test(location.hostname))return;analyticsCaricato=true;
 window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;
