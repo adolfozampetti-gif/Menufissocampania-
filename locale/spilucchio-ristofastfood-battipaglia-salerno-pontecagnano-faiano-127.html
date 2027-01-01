@@ -258,7 +258,7 @@ body{background:var(--crema)}
 <section class="blog"><article class="post"><div class="post-head"><span class="data">Mercoledì 30 dicembre 2026 · Super Tombolata · sede Salerno</span></div>
 <div class="locandina"><span class="prezzo">Ingresso + bibita 5 € · panino con contorno + bibita + 1 giro gratis 10 € · playground bambini gratis</span><img class="locandina-img" src="../locandine/spilucchio-tombolata-2026-12-30.jpg" alt="Locandina Super Tombolata 30 dicembre 2026 da Spilucchio Salerno, 5 e 10 euro" onclick="openLightbox(this.src,this.alt)"><button class="zoom-btn" type="button" onclick="openLightbox('../locandine/spilucchio-tombolata-2026-12-30.jpg','Locandina Super Tombolata 30 dicembre 2026 da Spilucchio Salerno')">🔍 Tocca per ingrandire</button></div></article><article class="post"><div class="post-head"><span class="data">Martedì 29 dicembre 2026 · All You Can Giropizza · sede Salerno</span></div>
 <div class="locandina"><span class="prezzo">15 € · patatine e bibita incluse · menù baby 8 € con playground</span><img class="locandina-img" src="../locandine/spilucchio-giropizza-2026-12-29.jpg" alt="Locandina All You Can Giropizza 29 dicembre 2026 da Spilucchio Salerno, 15 euro, menù baby 8 euro" onclick="openLightbox(this.src,this.alt)"><button class="zoom-btn" type="button" onclick="openLightbox('../locandine/spilucchio-giropizza-2026-12-29.jpg','Locandina Giropizza 29 dicembre 2026 da Spilucchio Salerno')">🔍 Tocca per ingrandire</button></div></article></section></article>
-<p class="nota-locandina">È pubblicata l’ultima locandina trovata in rete o proposta dal locale. Per ulteriori informazioni contattare il locale.</p>
+<p class="nota-locandina">È pubblicata l’ultima locandina trovata in rete o proposta dal locale. Dopo 30 giorni senza un nuovo menù fisso, la scheda va in archivio. Per ulteriori informazioni contattare il locale.</p>
 <p><a href="../index.html#cerca">← Cerca altri menù fissi in Campania</a></p></main>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Locandina ingrandita" onclick="if(event.target===this)closeLightbox()"><button class="lightbox-close" type="button" aria-label="Chiudi locandina ingrandita" onclick="closeLightbox()">×</button><img id="lightbox-img" src="" alt=""><div class="lightbox-hint">Tocca la × o fuori dalla locandina per chiudere</div></div>
 <div class="cookie" id="cookie-banner" role="dialog" aria-label="Informativa cookie"><h2>🍪 Cookie</h2><p>Usiamo cookie tecnici necessari. Solo se accetti, attiviamo Google Analytics per statistiche aggregate sulle visite; se rifiuti, non viene caricato. Nessuna profilazione pubblicitaria.</p><div class="cookie-azioni"><button class="rifiuta" type="button" onclick="scegliCookie('rifiutati')">Rifiuta</button><button class="accetta" type="button" onclick="scegliCookie('accettati')">Accetta</button></div></div>
@@ -267,11 +267,7 @@ function toggleCar(btn,id){var p=document.getElementById(id);var open=p.hidden;p
 function openLightbox(src,alt){var lb=document.getElementById('lightbox'),img=document.getElementById('lightbox-img');img.src=src;img.alt=alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
 function closeLightbox(){var lb=document.getElementById('lightbox'),img=document.getElementById('lightbox-img');lb.classList.remove('open');img.src='';document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
-(function(){var u="2026-12-30";var oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-var d=new Date(u+'T12:00:00');d.setDate(d.getDate()+30);
-var limite=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-if(oggi>limite){document.getElementById('archivio-banner').hidden=false;
-var m=document.createElement('meta');m.name='robots';m.content='noindex,follow';document.head.appendChild(m);}})();
+/* ARCHIVIO 30 GIORNI SOSPESO: banner e noindex disattivati */
 var analyticsCaricato=false;
 function caricaGoogleAnalytics(){if(analyticsCaricato||!/^(www\.)?menufissicampania\.it$/.test(location.hostname))return;analyticsCaricato=true;
 window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;
